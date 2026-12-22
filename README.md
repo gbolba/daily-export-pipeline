@@ -5,7 +5,7 @@ A small Python project that exports one day of transactions from a database to a
 It uses **fake data** that imitates an online casino database (customers and transactions with timestamps). No real data is included.
 
 ## The problem
-A business user needs a daily CSV with all transactions for one calendar day. The scenario: the database is in Denmark and the analyst works in Greece ,so "which day" must be defined in Danish local time.
+A business user needs a daily CSV with all transactions for one calendar day. The scenario: the database is in Denmark and the analyst works in Greece, so "which day" must be defined in Danish local time.
 
 ## How it works
 - `make_fake_data.py` creates a SQLite database (`casino.db`) with about 5,700 fake transactions over 14 days.
@@ -19,6 +19,7 @@ A business user needs a daily CSV with all transactions for one calendar day. Th
 - **Half-open time interval** (`ts >= start AND ts < next day`) so no second is lost or counted twice.
 - **Parameters, not string concatenation**, in the SQL query.
 - The day is calculated with `zoneinfo`, so daylight saving time is handled in Python and not by hand.
+- - **Semicolon separator and decimal comma** in the CSV, so it opens correctly in Excel with Greek regional settings.
 
 ## Run it
 ```
